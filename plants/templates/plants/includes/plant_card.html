@@ -1,0 +1,13 @@
+{% load i18n %}
+<article class="card plant-card">
+    {% include 'plants/includes/picture.html' with lazy=True %}
+    <div class="plant-card-body">
+        {% include 'plants/includes/badges.html' %}
+        <h3><a href="{% url 'plants:plant_detail' plant.pk %}">{{ plant.name }}</a></h3>
+        <p dir="auto">{{ plant.about|truncatewords:18 }}</p>
+        <dl class="facts">
+            <div><dt>{% trans "Light" %}</dt><dd>{{ plant.light_requirement }}</dd></div>
+            <div><dt>{% trans "Water" %}</dt><dd>{{ plant.watering }}</dd></div>
+        </dl>
+    </div>
+</article>

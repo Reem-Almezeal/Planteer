@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "No access" %} | {% trans "Planteer" %}{% endblock %}
+
+{% block content %}
+<div class="page container empty">
+    <h1>{% trans "No access" %}</h1>
+    <p>{% trans "Your account does not have permission to open this page." %}</p>
+    <a href="{% url 'core:home' %}" class="planteer-btn">{% trans "Back to home" %}</a>
+</div>
+{% endblock %}

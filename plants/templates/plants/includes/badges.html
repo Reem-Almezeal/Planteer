@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="badges">
+    <span class="badge-pill">{{ plant.get_category_display }}</span>
+    {% if plant.is_edible and plant.category != 'edible' %}<span class="badge-pill">{% trans "Edible" %}</span>{% endif %}
+</div>

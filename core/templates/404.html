@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Page not found" %} | {% trans "Planteer" %}{% endblock %}
+
+{% block content %}
+<div class="page container empty">
+    <h1>{% trans "Page not found" %}</h1>
+    <p>{% trans "The page may have moved, or the address may be mistyped." %}</p>
+    <a href="{% url 'plants:plants_page' %}" class="planteer-btn">{% trans "Explore Plants" %}</a>
+</div>
+{% endblock %}

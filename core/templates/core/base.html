@@ -1,251 +1,131 @@
-<!--
-Base views and shared pages for the Planteer project.
-
-This module contains the general pages that belong to the main application,
-such as the home page, about page, services page, and ....
-
-The views in this file are responsible for rendering templates and passing
-general context data to the frontend.
-
-Pages included:
-    - Home page
-    - About page
-    - Plants page
-    - Services page
-    - contact messages page
-    - Contact page
-
--->
-{% load static %}
-{% load i18n %}
-
-{% get_current_language as LANGUAGE_CODE %}
-
-<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}"
-      dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}"
-      data-theme="light">
-
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as RTL %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{% trans "Planteer" %}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{% trans 'Browse real plants, learn how to care for them, and find one that suits your space.' %}{% endblock %}">
+    <meta name="theme-color" content="#2f5d3a">
+    <meta property="og:site_name" content="Planteer">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}{% trans 'Planteer' %}{% endblock %}">
+    <meta property="og:description" content="{% trans 'Browse real plants, learn how to care for them, and find one that suits your space.' %}">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/share.jpg' %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
 
+    <script src="{% static 'js/theme.js' %}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
-    {% block extra_css %}{% endblock %}
-</head>
-
-<body>
-
-    <!-- Navbar -->
-    <header class="site-header">
-        <nav class="navbar navbar-expand-lg planteer-navbar">
-            <div class="container">
-
-                <a class="navbar-brand brand" href="{% url 'core:home' %}">
-                    <span class="brand-mark"><i class="bi bi-tree"></i></span>
-                    <span class="brand-text">{% trans "Planteer" %}</span>
-                </a>
-
-                <button class="navbar-toggler custom-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNav"
-                        aria-controls="mainNav"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                
-
-                <div class="collapse navbar-collapse" id="mainNav">
-
-                    <ul class="navbar-nav mx-auto nav-center">
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'core:home' %}">
-                                {% trans "Home" %}
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'core:about' %}">
-                                {% trans "About" %}
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'plants:plants_page' %}">
-                                {% trans "Plants" %}
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'core:services' %}">
-                                {% trans "Services" %}
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'core:contact_messages' %}">
-                                {% trans "Contact Messages" %}
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'core:contact' %}">
-                                {% trans "Contact Us" %}
-                            </a>
-                        </li>
-                    </ul>
-
-                    <div class="nav-actions">
-
-                        <form action="{% url 'set_language' %}" method="post" class="lang-switch-form m-0">
-                            {% csrf_token %}
-                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                            <input type="hidden" name="language" value="{% if LANGUAGE_CODE == 'ar' %}en{% else %}ar{% endif %}">
-
-                            <button type="submit" id="lang-toggle" class="mini-btn">
-                                {% if LANGUAGE_CODE == 'ar' %}EN{% else %}ع{% endif %}
-                            </button>
-                        </form>
-
-                        <button id="theme-toggle" class="mini-btn" type="button">
-                            <i class="bi bi-moon-stars-fill"></i>
-                        </button>
-                        <button class="mini-btn account-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-person-circle"></i>
-                        </button>
-
-                        <ul class="dropdown-menu account-menu">
-                            {% if user.is_authenticated %}
-                                <li>
-                                    <span class="dropdown-item-text account-user">
-                                        {{ user.username }}
-                                    </span>
-                                </li>
-
-                                <li><hr class="dropdown-divider"></li>
-
-                                <li>
-                                <form method="POST" action="{% url 'logout' %}">
-                                    {% csrf_token %}
-                                    <button type="submit" class="dropdown-item account-logout">
-                                        {% trans "Logout" %}
-                                    </button>
-                                </form>
-                                </li>
-                            {% else %}
-                                <li>
-                                    <a class="dropdown-item" href="{% url 'login' %}">
-                                        {% trans "Login" %}
-                                    </a>
-                                </li>
-
-                                <li>
-                                    <a class="dropdown-item" href="{% url 'core:register' %}">
-                                        {% trans "Register" %}
-                                    </a>
-                                </li>
-                            {% endif %}
-                        </ul>
-                    </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
-    {% if messages %}
-    <div class="messages-wrapper">
-        {% for message in messages %}
-            <div class="site-message {{ message.tags }}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    </div>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={% if RTL %}Cairo{% else %}Manrope{% endif %}:wght@400..800&display=swap">
+    {% if RTL %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" integrity="sha384-CfCrinSRH2IR6a4e6fy2q6ioOX7O6Mtm1L9vRvFZ1trBncWmMePhzvafv7oIcWiW" crossorigin="anonymous">
+    {% else %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     {% endif %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
 
-    <main class="site-main">
-        {% block content %}
-        {% endblock %}
-    </main>
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="{% trans 'Main' %}">
+        <a class="brand" href="{% url 'core:home' %}">
+            <span class="brand-mark"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+            {% trans "Planteer" %}
+        </a>
 
-    <footer class="site-footer">
-        <div class="container-fluid p-0">
-            <div class="footer-card">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="{% trans 'Menu' %}">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
 
-                <div class="footer-top">
+        <div class="collapse navbar-collapse" id="main-nav">
+            {% with view=request.resolver_match.view_name %}
+            <ul class="navbar-nav mx-auto">
+                <li><a class="nav-link" href="{% url 'core:home' %}"{% if view == 'core:home' %} aria-current="page"{% endif %}>{% trans "Home" %}</a></li>
+                <li><a class="nav-link" href="{% url 'plants:plants_page' %}"{% if view == 'plants:plants_page' %} aria-current="page"{% endif %}>{% trans "Plants" %}</a></li>
+                <li><a class="nav-link" href="{% url 'core:services' %}"{% if view == 'core:services' %} aria-current="page"{% endif %}>{% trans "Services" %}</a></li>
+                <li><a class="nav-link" href="{% url 'core:about' %}"{% if view == 'core:about' %} aria-current="page"{% endif %}>{% trans "About" %}</a></li>
+                <li><a class="nav-link" href="{% url 'core:contact' %}"{% if view == 'core:contact' %} aria-current="page"{% endif %}>{% trans "Contact Us" %}</a></li>
+                {% if user.is_staff and perms.core.view_contact %}
+                <li><a class="nav-link" href="{% url 'core:contact_messages' %}"{% if view == 'core:contact_messages' %} aria-current="page"{% endif %}>{% trans "Contact Messages" %}</a></li>
+                {% endif %}
+            </ul>
+            {% endwith %}
 
-                    <div class="footer-brand">
-                        <div class="footer-logo"><i class="bi bi-tree"></i></div>
+            <div class="nav-actions">
+                <form action="{% url 'set_language' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <input type="hidden" name="language" value="{% if RTL %}en{% else %}ar{% endif %}">
+                    <button type="submit" class="icon-btn" lang="{% if RTL %}en{% else %}ar{% endif %}" aria-label="{% if RTL %}English{% else %}العربية{% endif %}">{% if RTL %}EN{% else %}ع{% endif %}</button>
+                </form>
 
-                        <div>
-                            <h3 class="footer-title">
-                                {% trans "Planteer" %}
-                            </h3>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="{% trans 'Dark theme' %}">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
 
-                            <p class="footer-description">
-                                {% trans "Discover, manage, and explore beautiful real plants through a premium botanical experience" %}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="footer-links-group">
-
-                        <div class="footer-column">
-                            <span class="footer-heading">
-                                {% trans "Pages" %}
-                            </span>
-
-                            <a href="{% url 'core:about' %}">
-                                {% trans "About" %}
-                            </a>
-
-                            <a href="{% url 'plants:plants_page' %}">
-                                {% trans "Plants" %}
-                            </a>
-
-                            <a href="{% url 'core:services' %}">
-                                {% trans "Services" %}
-                            </a>
-                        </div>
-
-                        <div class="footer-column">
-                            <span class="footer-heading">
-                                {% trans "Manage" %}
-                            </span>
-
-                            <a href="{% url 'core:contact' %}">
-                                {% trans "Contact" %}
-                            </a>
-                        </div>
-                    </div>
+                <div class="dropdown">
+                    <button class="icon-btn" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false" aria-label="{% trans 'Account' %}">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-lg-end account-menu">
+                        {% if user.is_authenticated %}
+                            <li><span class="dropdown-item-text account-name">{{ user.get_username }}</span></li>
+                            {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin:index' %}">{% trans "Admin" %}</a></li>{% endif %}
+                            <li><a class="dropdown-item" href="{% url 'password_change' %}">{% trans "Change password" %}</a></li>
+                            <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item">{% trans "Logout" %}</button>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li><a class="dropdown-item" href="{% url 'login' %}">{% trans "Login" %}</a></li>
+                            <li><a class="dropdown-item" href="{% url 'core:register' %}">{% trans "Register" %}</a></li>
+                        {% endif %}
+                    </ul>
                 </div>
-
-                <div class="footer-bottom">
-                    <span>
-                        {% trans "© 2026 Planteer. Designed with nature in mind" %}
-                    </span>
-                </div>
-
             </div>
         </div>
-    </footer>
+    </nav>
+</header>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script src="{% static 'js/base.js' %}"></script>
+{% if messages %}
+<div class="site-messages" role="status">
+    {% for message in messages %}
+    <div class="site-message {{ message.tags }}">
+        <span>{{ message }}</span>
+        <button type="button" aria-label="{% trans 'Close' %}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
 
-    {% block extra_js %}{% endblock %}
+<main id="main" tabindex="-1">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="brand"><span class="brand-mark"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>{% trans "Planteer" %}</span>
+                <p>{% trans "A bilingual catalogue of real plants and how to care for them." %}</p>
+            </div>
+            <nav class="footer-links" aria-label="{% trans 'Footer' %}">
+                <a href="{% url 'plants:view_plants' %}">{% trans "All Plants" %}</a>
+                <a href="{% url 'plants:find_plant' %}">{% trans "Plant finder" %}</a>
+                <a href="{% url 'core:about' %}">{% trans "About" %}</a>
+                <a href="{% url 'core:contact' %}">{% trans "Contact Us" %}</a>
+            </nav>
+        </div>
+        <p class="footer-bottom">© {% now "Y" %} {% trans "Planteer" %}</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+<script src="{% static 'js/site.js' %}" defer></script>
 </body>
 </html>

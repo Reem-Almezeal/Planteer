@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete Plant" %} | {% trans "Planteer" %}{% endblock %}
+
+{% block content %}
+<div class="page container auth">
+    <form method="post" class="card form-card">
+        {% csrf_token %}
+        <h1>{% trans "Delete Plant" %}</h1>
+        <p>{% blocktrans with name=plant.name %}Delete “{{ name }}” and its comments? This cannot be undone.{% endblocktrans %}</p>
+        <div class="actions">
+            <button type="submit" class="danger-btn">{% trans "Yes, Delete" %}</button>
+            <a href="{% url 'plants:plant_detail' plant.pk %}" class="planteer-btn-outline">{% trans "Cancel" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

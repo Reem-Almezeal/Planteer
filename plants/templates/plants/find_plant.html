@@ -1,82 +1,61 @@
 {% extends 'core/base.html' %}
 {% load i18n %}
-{% load static %}
 
-{% block title %}{% trans "Find Your Perfect Plant" %} | Planteer{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/find_plant.css' %}">
-{% endblock %}
+{% block title %}{% trans "Find Your Perfect Plant" %} | {% trans "Planteer" %}{% endblock %}
 
 {% block content %}
-<section class="plant-chat-page">
-    <div class="container">
+<div class="page container narrow">
+    <header class="page-head">
+        <h1>{% trans "Find Your Perfect Plant" %}</h1>
+        <p>{% trans "Describe the plant you want in English or Arabic: where it will live, how much light it gets, and how often you can water it" %}</p>
+    </header>
 
-        <div class="plant-chat-shell">
-            <div class="plant-chat-header">
-                <span class="plant-chat-badge">{% trans "Smart Plant Finder" %}</span>
-                <h1>{% trans "Find Your Perfect Plant" %}</h1>
-                <p>
-                    {% trans "Describe the plant you want, and get a smart suggestion" %}
-                </p>
-            </div>
-
-            <div class="plant-chat-body" id="plantChatBody">
-                {% if chat_history %}
-                    {% for message in chat_history %}
-                        <div class="chat-row {% if message.sender == 'user' %}user-row{% else %}bot-row{% endif %}">
-                            <div class="chat-bubble {% if message.sender == 'user' %}user-bubble{% else %}bot-bubble{% endif %}">
-                                {{ message.text|linebreaksbr }}
-                            </div>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="chat-empty-state">
-                        <div class="empty-icon">
-                            <i class="fa-solid fa-seedling"></i>
-                        </div>
-                        <h3>{% trans "Start with a simple request" %}</h3>
-                        <p>
-                            {% trans "Example: I want an indoor plant with low watering" %}
-                        </p>
+    <div class="card chat">
+        <div class="chat-log" id="chat-log" role="log" tabindex="0" aria-label="{% trans 'Conversation' %}">
+            {% for entry in conversation %}
+                {% if entry.user %}
+                <p class="bubble from-user" dir="auto">{{ entry.user }}</p>
+                {% elif entry.plant %}
+                <div class="bubble suggestion">
+                    {% include 'plants/includes/picture.html' with plant=entry.plant %}
+                    <div>
+                        <strong>{{ entry.plant.name }}</strong>
+                        <p dir="auto">{{ entry.plant.about }}</p>
+                        <p>{% trans "Light" %}: {{ entry.plant.light_requirement }}<br>{% trans "Water" %}: {{ entry.plant.watering }}</p>
+                        <a href="{% url 'plants:plant_detail' entry.plant.pk %}">{% trans "View Details" %}</a>
                     </div>
+                </div>
+                {% elif entry.reply == 'no_match' %}
+                <p class="bubble">{% trans "No plant matches all of that. Try fewer requirements." %}</p>
+                {% elif entry.reply == 'no_more' %}
+                <p class="bubble">{% trans "There are no more suggestions for this request. Try describing something different." %}</p>
+                {% elif entry.reply == 'unclear' %}
+                <p class="bubble">{% trans "Tell me a bit more: indoor or outdoor, edible, low light, sunny, or low watering?" %}</p>
+                {% else %}
+                <p class="bubble">{% trans "This plant is no longer in the catalogue." %}</p>
                 {% endif %}
-            </div>
-
-            <form method="POST" class="plant-chat-form">
-                {% csrf_token %}
-                <div class="chat-input-wrap">
-                    <input
-                        type="text"
-                        name="message"
-                        placeholder="{% trans 'Type your plant request here...' %}"
-                        required
-                    >
-                    <button type="submit" class="send-chat-btn">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>{% trans "Send" %}</span>
-                    </button>
+            {% empty %}
+                <div class="empty">
+                    <h2>{% trans "Start with a simple request" %}</h2>
+                    <p>{% trans "Example: I want an indoor plant with low watering" %}</p>
                 </div>
-
-                <div class="quick-suggestions">
-                    <button type="button" class="quick-chip" onclick="fillPlantMessage('أبي نبتة داخلية قليلة الري')">
-                        {% trans "Indoor + low watering" %}
-                    </button>
-
-                    <button type="button" class="quick-chip" onclick="fillPlantMessage('أبي نبتة صالحة للأكل')">
-                        {% trans "Edible plant" %}
-                    </button>
-
-                    <button type="button" class="quick-chip" onclick="fillPlantMessage('أبي خيار ثاني')">
-                        {% trans "Another option" %}
-                    </button>
-                </div>
-            </form>
+            {% endfor %}
         </div>
 
+        <form method="post" class="chat-form">
+            {% csrf_token %}
+            <label for="chat-message" class="visually-hidden">{% trans "Your request" %}</label>
+            <input type="text" id="chat-message" name="message" dir="auto" maxlength="{{ max_length }}" placeholder="{% trans 'Type your plant request here...' %}" autocomplete="off" required>
+            <button type="submit" class="planteer-btn">{% trans "Send" %}</button>
+        </form>
+        <div class="chat-shortcuts">
+            <button type="button" data-suggestion="{% trans 'Indoor plant with low watering' %}">{% trans "Indoor + low watering" %}</button>
+            <button type="button" data-suggestion="{% trans 'Edible plant' %}">{% trans "Edible plant" %}</button>
+            {% if conversation %}
+            <button type="button" data-suggestion="{% trans 'Another option' %}">{% trans "Another option" %}</button>
+            <form method="post">{% csrf_token %}<button type="submit" name="reset" value="1">{% trans "Start over" %}</button></form>
+            {% endif %}
+        </div>
     </div>
-</section>
-
-<script src="{% static 'js/find_plant.js' %}">
-</script>
+</div>
 {% endblock %}

@@ -1,0 +1,8 @@
+{% load i18n %}{% autoescape off %}{% trans "Someone asked to reset the password of your Planteer account. To choose a new one, open this link:" %}
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+{% trans "Your username:" %} {{ user.get_username }}
+
+{% trans "If this was not you, ignore this email. Your password stays the same." %}
+{% endautoescape %}

@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ heading }} | {% trans "Planteer" %}{% endblock %}
+
+{% block content %}
+<div class="page container auth">
+    {% if validlink is False %}
+    <div class="card form-card">
+        <h1>{{ heading }}</h1>
+        <p>{% trans "This reset link has already been used or has expired." %}</p>
+        <a href="{% url 'password_reset' %}" class="planteer-btn">{% trans "Send reset link" %}</a>
+    </div>
+    {% else %}
+    <form method="post" class="card form-card">
+        <h1>{{ heading }}</h1>
+        {% if text %}<p>{{ text }}</p>{% endif %}
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}{% include 'components/field.html' %}{% endfor %}
+        <button type="submit" class="planteer-btn">{{ button }}</button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}

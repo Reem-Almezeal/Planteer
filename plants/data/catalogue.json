@@ -1,0 +1,304 @@
+{
+  "countries": [
+    {
+      "name": "Brazil",
+      "flag": "countries/br.png"
+    },
+    {
+      "name": "Bulgaria",
+      "flag": "countries/bg.png"
+    },
+    {
+      "name": "Colombia",
+      "flag": "countries/co.png"
+    },
+    {
+      "name": "Congo",
+      "flag": "countries/cg.png"
+    },
+    {
+      "name": "Costa Rica",
+      "flag": "countries/cr.png"
+    },
+    {
+      "name": "Egypt",
+      "flag": "countries/eg.png"
+    },
+    {
+      "name": "France",
+      "flag": "countries/fr.png"
+    },
+    {
+      "name": "India",
+      "flag": "countries/in.png"
+    },
+    {
+      "name": "Indonesia",
+      "flag": "countries/id.png"
+    },
+    {
+      "name": "Iran",
+      "flag": "countries/ir.png"
+    },
+    {
+      "name": "Italy",
+      "flag": "countries/it.png"
+    },
+    {
+      "name": "Kenya",
+      "flag": "countries/ke.png"
+    },
+    {
+      "name": "Malaysia",
+      "flag": "countries/my.png"
+    },
+    {
+      "name": "Mexico",
+      "flag": "countries/mx.png"
+    },
+    {
+      "name": "Morocco",
+      "flag": "countries/ma.png"
+    },
+    {
+      "name": "Nigeria",
+      "flag": "countries/ng.png"
+    },
+    {
+      "name": "Panama",
+      "flag": "countries/pa.png"
+    },
+    {
+      "name": "Peru",
+      "flag": "countries/pe_hBaTAmz.png"
+    },
+    {
+      "name": "Saudi Arabia",
+      "flag": "countries/sa.png"
+    },
+    {
+      "name": "South Africa",
+      "flag": "countries/za.png"
+    },
+    {
+      "name": "Spain",
+      "flag": "countries/es.png"
+    },
+    {
+      "name": "Sudan",
+      "flag": "countries/sd.png"
+    },
+    {
+      "name": "Turkey",
+      "flag": "countries/tr.png"
+    },
+    {
+      "name": "United States",
+      "flag": "countries/um.png"
+    },
+    {
+      "name": "Venezuela",
+      "flag": "countries/ve_fbRwJkm.png"
+    },
+    {
+      "name": "Yemen",
+      "flag": "countries/ye.png"
+    }
+  ],
+  "plants": [
+    {
+      "name": "Rose",
+      "about": "A flowering ornamental plant known for its beauty",
+      "used_for": "Garden decoration, gifts, fragrance",
+      "image": "plants/Rose_bRuSZIs.jpg",
+      "category": "ornamental",
+      "light_requirement": "Full sunlight",
+      "watering": "Regular watering",
+      "is_edible": false,
+      "countries": [
+        "Bulgaria",
+        "Iran",
+        "Turkey"
+      ]
+    },
+    {
+      "name": "Snake Plant",
+      "about": "A hardy indoor plant that tolerates low light and needs very little water.",
+      "used_for": "Home decoration, air purification, indoor spaces",
+      "image": "plants/Snake_Plant.jpg",
+      "category": "indoor",
+      "light_requirement": "Low Light",
+      "watering": "Rarely",
+      "is_edible": false,
+      "countries": [
+        "Congo",
+        "Nigeria",
+        "South Africa"
+      ]
+    },
+    {
+      "name": "Aloe Vera",
+      "about": "A succulent known for its soothing gel and ability to thrive with little watering.",
+      "used_for": "Skin care, natural remedies, indoor decoration",
+      "image": "plants/Aloe_Vera.jpg",
+      "category": "indoor",
+      "light_requirement": "Bright Light",
+      "watering": "Rarely",
+      "is_edible": false,
+      "countries": [
+        "Saudi Arabia",
+        "Sudan",
+        "Yemen"
+      ]
+    },
+    {
+      "name": "Monstera",
+      "about": "A popular indoor plant with large split leaves that grows well in medium light.",
+      "used_for": "Home decoration, indoor spaces, modern interiors",
+      "image": "plants/Monstera_bCxhTyb.jpg",
+      "category": "indoor",
+      "light_requirement": "Medium Light",
+      "watering": "Sometimes",
+      "is_edible": false,
+      "countries": [
+        "Costa Rica",
+        "Mexico",
+        "Panama"
+      ]
+    },
+    {
+      "name": "Peace Lily",
+      "about": "An elegant indoor plant with white flowers that grows well in low light.",
+      "used_for": "Air purification, home decoration, office spaces",
+      "image": "plants/Peace_Lily.jpg",
+      "category": "indoor",
+      "light_requirement": "Low Light",
+      "watering": "Sometimes",
+      "is_edible": false,
+      "countries": [
+        "Brazil",
+        "Colombia",
+        "Venezuela"
+      ]
+    },
+    {
+      "name": "Spider Plant",
+      "about": "A fast-growing indoor plant that is easy to care for and purifies the air.",
+      "used_for": "Air purification, hanging decoration, indoor spaces",
+      "image": "plants/Spider_Plant.jpg",
+      "category": "indoor",
+      "light_requirement": "Medium Light",
+      "watering": "Sometimes",
+      "is_edible": false,
+      "countries": [
+        "Kenya",
+        "South Africa"
+      ]
+    },
+    {
+      "name": "Cactus",
+      "about": "A desert plant that needs strong sunlight and very little water.",
+      "used_for": "Desk decoration, low maintenance, indoor spaces",
+      "image": "plants/Cactus.jpg",
+      "category": "indoor",
+      "light_requirement": "Bright Light",
+      "watering": "Rarely",
+      "is_edible": false,
+      "countries": [
+        "Mexico",
+        "Peru",
+        "United States"
+      ]
+    },
+    {
+      "name": "Basil",
+      "about": "A fragrant herb commonly used in cooking that needs sunlight and regular watering.",
+      "used_for": "Cooking, tea, natural remedies",
+      "image": "plants/Basil.jpg",
+      "category": "edible",
+      "light_requirement": "Bright Light",
+      "watering": "Frequently",
+      "is_edible": true,
+      "countries": [
+        "Egypt",
+        "India",
+        "Italy"
+      ]
+    },
+    {
+      "name": "Mint",
+      "about": "A refreshing herb that grows quickly and likes moist soil.",
+      "used_for": "Tea, cooking, natural remedies",
+      "image": "plants/Mint_8XzJUnT.jpg",
+      "category": "edible",
+      "light_requirement": "Medium Light",
+      "watering": "Frequently",
+      "is_edible": true,
+      "countries": [
+        "Egypt",
+        "Morocco",
+        "Saudi Arabia"
+      ]
+    },
+    {
+      "name": "Rosemary",
+      "about": "A flavorful herb that grows best in sunny places with moderate watering.",
+      "used_for": "Cooking, fragrance, natural remedies",
+      "image": "plants/Rosemary.jpg",
+      "category": "edible",
+      "light_requirement": "Bright Light",
+      "watering": "Sometimes",
+      "is_edible": true,
+      "countries": [
+        "Italy",
+        "Morocco",
+        "Saudi Arabia"
+      ]
+    },
+    {
+      "name": "Lavender",
+      "about": "A beautiful outdoor plant with a calming scent that loves sunlight.",
+      "used_for": "Fragrance, relaxation, tea",
+      "image": "plants/Lavender.jpg",
+      "category": "outdoor",
+      "light_requirement": "Bright Light",
+      "watering": "Rarely",
+      "is_edible": false,
+      "countries": [
+        "France",
+        "Italy",
+        "Spain"
+      ]
+    },
+    {
+      "name": "Fern",
+      "about": "A leafy indoor plant that prefers shade and moist soil.",
+      "used_for": "Home decoration, humidity improvement, indoor spaces",
+      "image": "plants/Fern.jpg",
+      "category": "indoor",
+      "light_requirement": "Low Light",
+      "watering": "Frequently",
+      "is_edible": false,
+      "countries": [
+        "Brazil",
+        "Indonesia",
+        "Malaysia"
+      ]
+    },
+    {
+      "name": "Jasmine",
+      "about": "A flowering plant known for its pleasant fragrance and delicate white flowers.",
+      "used_for": "Garden decoration",
+      "image": "plants/Jasmine.jpg",
+      "category": "outdoor",
+      "light_requirement": "Bright Light",
+      "watering": "Sometimes",
+      "is_edible": false,
+      "countries": [
+        "Egypt",
+        "India",
+        "Saudi Arabia"
+      ]
+    }
+  ]
+}

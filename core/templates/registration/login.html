@@ -1,56 +1,21 @@
 {% extends 'core/base.html' %}
 {% load i18n %}
-{% load static %}
 
-{% block title %}{% trans "Login" %} | Planteer{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/auth.css' %}">
-{% endblock %}
+{% block title %}{% trans "Login" %} | {% trans "Planteer" %}{% endblock %}
 
 {% block content %}
-<section class="auth-page">
-    <div class="auth-card">
-
-        <div class="auth-icon">
-            <i class="bi bi-person-circle"></i>
-        </div>
-
+<div class="page container auth">
+    <form method="post" class="card form-card">
         <h1>{% trans "Welcome Back" %}</h1>
-        <p>{% trans "Login to continue exploring Planteer" %}</p>
-
-        <form method="POST" class="auth-form">
-            {% csrf_token %}
-
-            {% if form.non_field_errors %}
-                <div class="auth-error">
-                    {{ form.non_field_errors }}
-                </div>
-            {% endif %}
-            
-            <div class="auth-field">
-                <label>{% trans "Email" %}</label>
-                {{ form.username }}
-                {{ form.username.errors }}
-            </div>
-
-
-            <div class="auth-field">
-                <label>{% trans "Password" %}</label>
-                {{ form.password }}
-                {{ form.password.errors }}
-            </div>
-
-            <button type="submit" class="auth-btn">
-                {% trans "Login" %}
-            </button>
-        </form>
-
-        <div class="auth-switch">
-            {% trans "Don't have an account?" %}
-            <a href="{% url 'core:register' %}">{% trans "Create Account" %}</a>
-        </div>
-
-    </div>
-</section>
+        {% if read_only_mode %}<p class="notice">{% trans "Accounts are not available right now. You can still browse all the plants." %}</p>{% endif %}
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ form.non_field_errors }}
+        {% include 'components/field.html' with field=form.username %}
+        {% include 'components/field.html' with field=form.password %}
+        <button type="submit" class="planteer-btn">{% trans "Login" %}</button>
+        {% if password_reset_enabled %}<a href="{% url 'password_reset' %}">{% trans "Forgot your password?" %}</a>{% endif %}
+        <p>{% trans "Don't have an account?" %} <a href="{% url 'core:register' %}">{% trans "Create Account" %}</a></p>
+    </form>
+</div>
 {% endblock %}

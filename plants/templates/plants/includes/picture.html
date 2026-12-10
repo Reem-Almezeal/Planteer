@@ -1,0 +1,2 @@
+{% load static %}{% static 'images/plant-placeholder.svg' as placeholder %}
+<img src="{% if plant.image %}{{ plant.image.url }}{% else %}{{ placeholder }}{% endif %}" data-fallback="{{ placeholder }}" alt="{{ plant.name }}"{% if lazy %} loading="lazy"{% endif %}>
